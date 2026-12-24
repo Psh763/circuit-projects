@@ -1,0 +1,334 @@
+** sch_path: ../../03_schematic/S1E2R2/RTREE_S1E2R2.sch
+**.subckt RTREE_S1E2R2 A0 A1 A2 A3 A4 A5 A6 A7 RP0_l0 RP1_l0 RP2_l0 RP3_l0 RP4_l0 RP5_l0 RP6_l0 RP7_l0 RP8_l0 RP9_l0 RP10_l0
+*+ RP11_l0 RP12_l0 RP13_l0 RP14_l0 RP15_l0 RQ0_l0 RQ1_l0 RQ2_l0 RQ3_l0 RQ4_l0 RQ5_l0 RQ6_l0 RQ7_l0 RQ8_l0 RQ9_l0 RQ10_l0 RQ11_l0 RQ12_l0
+*+ RQ13_l0 RQ14_l0 RQ15_l0 VDD GND
+*.ipin A0
+*.ipin A1
+*.ipin A2
+*.ipin A3
+*.ipin A4
+*.ipin A5
+*.ipin A6
+*.ipin A7
+*.iopin VDD
+*.iopin GND
+*.opin RP0_l0
+*.opin RP1_l0
+*.opin RP2_l0
+*.opin RP3_l0
+*.opin RP4_l0
+*.opin RP5_l0
+*.opin RP6_l0
+*.opin RP7_l0
+*.opin RP8_l0
+*.opin RP9_l0
+*.opin RP10_l0
+*.opin RP11_l0
+*.opin RP12_l0
+*.opin RP13_l0
+*.opin RP14_l0
+*.opin RP15_l0
+*.opin RQ0_l0
+*.opin RQ1_l0
+*.opin RQ2_l0
+*.opin RQ3_l0
+*.opin RQ4_l0
+*.opin RQ5_l0
+*.opin RQ6_l0
+*.opin RQ7_l0
+*.opin RQ8_l0
+*.opin RQ9_l0
+*.opin RQ10_l0
+*.opin RQ11_l0
+*.opin RQ12_l0
+*.opin RQ13_l0
+*.opin RQ14_l0
+*.opin RQ15_l0
+X4 A0 rnA0 VDD GND INV_425_107
+X5 A0 rmA0 VDD GND INV_100_293
+X6 rmA0 rtA0 VDD GND INV_1455_337
+X10 A1 rnA1 VDD GND INV_425_107
+X11 A1 rmA1 VDD GND INV_100_293
+X12 rmA1 rtA1 VDD GND INV_1455_337
+X16 A2 rnA2 VDD GND INV_425_107
+X17 A2 rmA2 VDD GND INV_100_293
+X18 rmA2 rtA2 VDD GND INV_1455_337
+X22 A3 rnA3 VDD GND INV_425_107
+X23 A3 rmA3 VDD GND INV_100_293
+X24 rmA3 rtA3 VDD GND INV_1455_337
+X28 A4 rnA4 VDD GND INV_573_101
+X29 A4 rmA4 VDD GND INV_100_351
+X30 rmA4 rtA4 VDD GND INV_1538_234
+X34 A5 rnA5 VDD GND INV_573_101
+X35 A5 rmA5 VDD GND INV_100_351
+X36 rmA5 rtA5 VDD GND INV_1538_234
+X40 A6 rnA6 VDD GND INV_573_101
+X41 A6 rmA6 VDD GND INV_100_351
+X42 rmA6 rtA6 VDD GND INV_1538_234
+X46 A7 rnA7 VDD GND INV_573_101
+X47 A7 rmA7 VDD GND INV_100_351
+X48 rmA7 rtA7 VDD GND INV_1538_234
+X57 rnA7 rnA6 RD76n0 VDD GND N2S_RP0_2907_130
+X58 rtA6 rnA7 RD76n1 VDD GND N2A_RPm_2907_2907_261_261
+X59 rtA7 rnA6 RD76n2 VDD GND N2A_RPm_2907_2907_261_261
+X60 rtA7 rtA6 RD76n3 VDD GND N2S_RP3_2907_130
+X61 rnA5 rnA4 RD54n0 VDD GND N2S_RP0_2907_130
+X62 rtA4 rnA5 RD54n1 VDD GND N2A_RPm_2907_2907_261_261
+X63 rtA5 rnA4 RD54n2 VDD GND N2A_RPm_2907_2907_261_261
+X64 rtA5 rtA4 RD54n3 VDD GND N2S_RP3_2907_130
+X65 RD76n0 RD54n0 RP0_l0 VDD GND R4P_3498_3498_493_493
+X66 RD76n0 RD54n1 RP1_l0 VDD GND R4P_3498_3498_493_493
+X67 RD76n0 RD54n2 RP2_l0 VDD GND R4P_3498_3498_493_493
+X68 RD76n0 RD54n3 RP3_l0 VDD GND R4P_3498_3498_493_493
+X69 RD76n1 RD54n0 RP4_l0 VDD GND R4P_3498_3498_493_493
+X70 RD76n1 RD54n1 RP5_l0 VDD GND R4P_3498_3498_493_493
+X71 RD76n1 RD54n2 RP6_l0 VDD GND R4P_3498_3498_493_493
+X72 RD76n1 RD54n3 RP7_l0 VDD GND R4P_3498_3498_493_493
+X73 RD76n2 RD54n0 RP8_l0 VDD GND R4P_3498_3498_493_493
+X74 RD76n2 RD54n1 RP9_l0 VDD GND R4P_3498_3498_493_493
+X75 RD76n2 RD54n2 RP10_l0 VDD GND R4P_3498_3498_493_493
+X76 RD76n2 RD54n3 RP11_l0 VDD GND R4P_3498_3498_493_493
+X77 RD76n3 RD54n0 RP12_l0 VDD GND R4P_3498_3498_493_493
+X78 RD76n3 RD54n1 RP13_l0 VDD GND R4P_3498_3498_493_493
+X79 RD76n3 RD54n2 RP14_l0 VDD GND R4P_3498_3498_493_493
+X80 RD76n3 RD54n3 RP15_l0 VDD GND R4P_3498_3498_493_493
+X106 rnA3 rnA2 RD32n0 VDD GND N2S_RQ0_3014_108
+X107 rtA2 rnA3 RD32n1 VDD GND N2A_RQm_3014_3014_217_217
+X108 rtA3 rnA2 RD32n2 VDD GND N2A_RQm_3014_3014_217_217
+X109 rtA3 rtA2 RD32n3 VDD GND N2S_RQ3_3014_108
+X110 rnA1 rnA0 RD10n0 VDD GND N2S_RQ0_3014_108
+X111 rtA0 rnA1 RD10n1 VDD GND N2A_RQm_3014_3014_217_217
+X112 rtA1 rnA0 RD10n2 VDD GND N2A_RQm_3014_3014_217_217
+X113 rtA1 rtA0 RD10n3 VDD GND N2S_RQ3_3014_108
+X114 RD32n0 RD10n0 RQ0_l0 VDD GND R4Q_3334_3334_472_472
+X115 RD32n0 RD10n1 RQ1_l0 VDD GND R4Q_3334_3334_472_472
+X116 RD32n0 RD10n2 RQ2_l0 VDD GND R4Q_3334_3334_472_472
+X117 RD32n0 RD10n3 RQ3_l0 VDD GND R4Q_3334_3334_472_472
+X118 RD32n1 RD10n0 RQ4_l0 VDD GND R4Q_3334_3334_472_472
+X119 RD32n1 RD10n1 RQ5_l0 VDD GND R4Q_3334_3334_472_472
+X120 RD32n1 RD10n2 RQ6_l0 VDD GND R4Q_3334_3334_472_472
+X121 RD32n1 RD10n3 RQ7_l0 VDD GND R4Q_3334_3334_472_472
+X122 RD32n2 RD10n0 RQ8_l0 VDD GND R4Q_3334_3334_472_472
+X123 RD32n2 RD10n1 RQ9_l0 VDD GND R4Q_3334_3334_472_472
+X124 RD32n2 RD10n2 RQ10_l0 VDD GND R4Q_3334_3334_472_472
+X125 RD32n2 RD10n3 RQ11_l0 VDD GND R4Q_3334_3334_472_472
+X126 RD32n3 RD10n0 RQ12_l0 VDD GND R4Q_3334_3334_472_472
+X127 RD32n3 RD10n1 RQ13_l0 VDD GND R4Q_3334_3334_472_472
+X128 RD32n3 RD10n2 RQ14_l0 VDD GND R4Q_3334_3334_472_472
+X129 RD32n3 RD10n3 RQ15_l0 VDD GND R4Q_3334_3334_472_472
+**.ends
+
+* expanding   symbol:  ../../03_schematic/S1E2R2/INV_425_107.sym # of pins=4
+** sym_path: ../../03_schematic/S1E2R2/INV_425_107.sym
+** sch_path: ../../03_schematic/S1E2R2/INV_425_107.sch
+.subckt INV_425_107 A Y VDD GND
+*.ipin A
+*.iopin VDD
+*.iopin GND
+*.opin Y
+MP Y A VDD VDD PMOS_VTG w=107n l=50n m=1
+MN Y A GND GND NMOS_VTG w=425n l=50n m=1
+.ends
+
+
+* expanding   symbol:  ../../03_schematic/S1E2R2/INV_100_293.sym # of pins=4
+** sym_path: ../../03_schematic/S1E2R2/INV_100_293.sym
+** sch_path: ../../03_schematic/S1E2R2/INV_100_293.sch
+.subckt INV_100_293 A Y VDD GND
+*.ipin A
+*.iopin VDD
+*.iopin GND
+*.opin Y
+MP Y A VDD VDD PMOS_VTG w=293n l=50n m=1
+MN Y A GND GND NMOS_VTG w=100n l=50n m=1
+.ends
+
+
+* expanding   symbol:  ../../03_schematic/S1E2R2/INV_1455_337.sym # of pins=4
+** sym_path: ../../03_schematic/S1E2R2/INV_1455_337.sym
+** sch_path: ../../03_schematic/S1E2R2/INV_1455_337.sch
+.subckt INV_1455_337 A Y VDD GND
+*.ipin A
+*.iopin VDD
+*.iopin GND
+*.opin Y
+MP Y A VDD VDD PMOS_VTG w=337n l=50n m=1
+MN Y A GND GND NMOS_VTG w=1455n l=50n m=1
+.ends
+
+
+* expanding   symbol:  ../../03_schematic/S1E2R2/INV_573_101.sym # of pins=4
+** sym_path: ../../03_schematic/S1E2R2/INV_573_101.sym
+** sch_path: ../../03_schematic/S1E2R2/INV_573_101.sch
+.subckt INV_573_101 A Y VDD GND
+*.ipin A
+*.iopin VDD
+*.iopin GND
+*.opin Y
+MP Y A VDD VDD PMOS_VTG w=101n l=50n m=1
+MN Y A GND GND NMOS_VTG w=573n l=50n m=1
+.ends
+
+
+* expanding   symbol:  ../../03_schematic/S1E2R2/INV_100_351.sym # of pins=4
+** sym_path: ../../03_schematic/S1E2R2/INV_100_351.sym
+** sch_path: ../../03_schematic/S1E2R2/INV_100_351.sch
+.subckt INV_100_351 A Y VDD GND
+*.ipin A
+*.iopin VDD
+*.iopin GND
+*.opin Y
+MP Y A VDD VDD PMOS_VTG w=351n l=50n m=1
+MN Y A GND GND NMOS_VTG w=100n l=50n m=1
+.ends
+
+
+* expanding   symbol:  ../../03_schematic/S1E2R2/INV_1538_234.sym # of pins=4
+** sym_path: ../../03_schematic/S1E2R2/INV_1538_234.sym
+** sch_path: ../../03_schematic/S1E2R2/INV_1538_234.sch
+.subckt INV_1538_234 A Y VDD GND
+*.ipin A
+*.iopin VDD
+*.iopin GND
+*.opin Y
+MP Y A VDD VDD PMOS_VTG w=234n l=50n m=1
+MN Y A GND GND NMOS_VTG w=1538n l=50n m=1
+.ends
+
+
+* expanding   symbol:  ../../03_schematic/S1E2R2/N2S_RP0_2907_130.sym # of pins=5
+** sym_path: ../../03_schematic/S1E2R2/N2S_RP0_2907_130.sym
+** sch_path: ../../03_schematic/S1E2R2/N2S_RP0_2907_130.sch
+.subckt N2S_RP0_2907_130 A B Y VDD GND
+*.ipin A
+*.ipin B
+*.iopin VDD
+*.iopin GND
+*.opin Y
+M1 Y A VDD VDD PMOS_VTG w=2907n l=50n m=1
+M2 Y B VDD VDD PMOS_VTG w=2907n l=50n m=1
+M3 Y A n0 GND NMOS_VTG w=130n l=50n m=1
+M4 n0 B GND GND NMOS_VTG w=130n l=50n m=1
+M5 Y B n1 GND NMOS_VTG w=130n l=50n m=1
+M6 n1 A GND GND NMOS_VTG w=130n l=50n m=1
+.ends
+
+
+* expanding   symbol:  ../../03_schematic/S1E2R2/N2A_RPm_2907_2907_261_261.sym # of pins=5
+** sym_path: ../../03_schematic/S1E2R2/N2A_RPm_2907_2907_261_261.sym
+** sch_path: ../../03_schematic/S1E2R2/N2A_RPm_2907_2907_261_261.sch
+.subckt N2A_RPm_2907_2907_261_261 A B Y VDD GND
+*.ipin A
+*.ipin B
+*.iopin VDD
+*.iopin GND
+*.opin Y
+M1 Y A VDD VDD PMOS_VTG w=2907n l=50n m=1
+M2 Y B VDD VDD PMOS_VTG w=2907n l=50n m=1
+M3 Y A n0 GND NMOS_VTG w=261n l=50n m=1
+M4 n0 B GND GND NMOS_VTG w=261n l=50n m=1
+.ends
+
+
+* expanding   symbol:  ../../03_schematic/S1E2R2/N2S_RP3_2907_130.sym # of pins=5
+** sym_path: ../../03_schematic/S1E2R2/N2S_RP3_2907_130.sym
+** sch_path: ../../03_schematic/S1E2R2/N2S_RP3_2907_130.sch
+.subckt N2S_RP3_2907_130 A B Y VDD GND
+*.ipin A
+*.ipin B
+*.iopin VDD
+*.iopin GND
+*.opin Y
+M1 Y A VDD VDD PMOS_VTG w=2907n l=50n m=1
+M2 Y B VDD VDD PMOS_VTG w=2907n l=50n m=1
+M3 Y A n0 GND NMOS_VTG w=130n l=50n m=1
+M4 n0 B GND GND NMOS_VTG w=130n l=50n m=1
+M5 Y B n1 GND NMOS_VTG w=130n l=50n m=1
+M6 n1 A GND GND NMOS_VTG w=130n l=50n m=1
+.ends
+
+
+* expanding   symbol:  ../../03_schematic/S1E2R2/R4P_3498_3498_493_493.sym # of pins=5
+** sym_path: ../../03_schematic/S1E2R2/R4P_3498_3498_493_493.sym
+** sch_path: ../../03_schematic/S1E2R2/R4P_3498_3498_493_493.sch
+.subckt R4P_3498_3498_493_493 A B Y VDD GND
+*.ipin A
+*.ipin B
+*.iopin VDD
+*.iopin GND
+*.opin Y
+M1 Y A GND GND NMOS_VTG w=3498n l=50n m=1
+M2 Y B GND GND NMOS_VTG w=3498n l=50n m=1
+M3 vp A VDD VDD PMOS_VTG w=493n l=50n m=1
+M4 Y B vp VDD PMOS_VTG w=493n l=50n m=1
+.ends
+
+
+* expanding   symbol:  ../../03_schematic/S1E2R2/N2S_RQ0_3014_108.sym # of pins=5
+** sym_path: ../../03_schematic/S1E2R2/N2S_RQ0_3014_108.sym
+** sch_path: ../../03_schematic/S1E2R2/N2S_RQ0_3014_108.sch
+.subckt N2S_RQ0_3014_108 A B Y VDD GND
+*.ipin A
+*.ipin B
+*.iopin VDD
+*.iopin GND
+*.opin Y
+M1 Y A VDD VDD PMOS_VTG w=3014n l=50n m=1
+M2 Y B VDD VDD PMOS_VTG w=3014n l=50n m=1
+M3 Y A n0 GND NMOS_VTG w=108n l=50n m=1
+M4 n0 B GND GND NMOS_VTG w=108n l=50n m=1
+M5 Y B n1 GND NMOS_VTG w=108n l=50n m=1
+M6 n1 A GND GND NMOS_VTG w=108n l=50n m=1
+.ends
+
+
+* expanding   symbol:  ../../03_schematic/S1E2R2/N2A_RQm_3014_3014_217_217.sym # of pins=5
+** sym_path: ../../03_schematic/S1E2R2/N2A_RQm_3014_3014_217_217.sym
+** sch_path: ../../03_schematic/S1E2R2/N2A_RQm_3014_3014_217_217.sch
+.subckt N2A_RQm_3014_3014_217_217 A B Y VDD GND
+*.ipin A
+*.ipin B
+*.iopin VDD
+*.iopin GND
+*.opin Y
+M1 Y A VDD VDD PMOS_VTG w=3014n l=50n m=1
+M2 Y B VDD VDD PMOS_VTG w=3014n l=50n m=1
+M3 Y A n0 GND NMOS_VTG w=217n l=50n m=1
+M4 n0 B GND GND NMOS_VTG w=217n l=50n m=1
+.ends
+
+
+* expanding   symbol:  ../../03_schematic/S1E2R2/N2S_RQ3_3014_108.sym # of pins=5
+** sym_path: ../../03_schematic/S1E2R2/N2S_RQ3_3014_108.sym
+** sch_path: ../../03_schematic/S1E2R2/N2S_RQ3_3014_108.sch
+.subckt N2S_RQ3_3014_108 A B Y VDD GND
+*.ipin A
+*.ipin B
+*.iopin VDD
+*.iopin GND
+*.opin Y
+M1 Y A VDD VDD PMOS_VTG w=3014n l=50n m=1
+M2 Y B VDD VDD PMOS_VTG w=3014n l=50n m=1
+M3 Y A n0 GND NMOS_VTG w=108n l=50n m=1
+M4 n0 B GND GND NMOS_VTG w=108n l=50n m=1
+M5 Y B n1 GND NMOS_VTG w=108n l=50n m=1
+M6 n1 A GND GND NMOS_VTG w=108n l=50n m=1
+.ends
+
+
+* expanding   symbol:  ../../03_schematic/S1E2R2/R4Q_3334_3334_472_472.sym # of pins=5
+** sym_path: ../../03_schematic/S1E2R2/R4Q_3334_3334_472_472.sym
+** sch_path: ../../03_schematic/S1E2R2/R4Q_3334_3334_472_472.sch
+.subckt R4Q_3334_3334_472_472 A B Y VDD GND
+*.ipin A
+*.ipin B
+*.iopin VDD
+*.iopin GND
+*.opin Y
+M1 Y A GND GND NMOS_VTG w=3334n l=50n m=1
+M2 Y B GND GND NMOS_VTG w=3334n l=50n m=1
+M3 vp A VDD VDD PMOS_VTG w=472n l=50n m=1
+M4 Y B vp VDD PMOS_VTG w=472n l=50n m=1
+.ends
+
+.end

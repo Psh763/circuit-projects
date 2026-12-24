@@ -1,0 +1,45 @@
+** sch_path: ../../03_schematic/S1E2R2/ROW_S1E2R2.sch
+.subckt ROW_S1E2R2_CORE PS PR QS QR X Y Z WL VDD GND
+*.ipin PS
+*.ipin PR
+*.ipin QS
+*.ipin QR
+*.iopin X
+*.ipin Y
+*.ipin Z
+*.iopin VDD
+*.iopin GND
+*.opin WL
+X0 PS PR QS QR X Y Z WL VDD GND ROWAS_0_0_100_100_2107_3861_0_3550_2904_0_100_100_716_1073_0
+.ends
+
+* expanding   symbol:
+*+  ../../03_schematic/S1E2R2/ROWAS_0_0_100_100_2107_3861_0_3550_2904_0_100_100_716_1073_0.sym # of pins=10
+** sym_path: ../../03_schematic/S1E2R2/ROWAS_0_0_100_100_2107_3861_0_3550_2904_0_100_100_716_1073_0.sym
+** sch_path: ../../03_schematic/S1E2R2/ROWAS_0_0_100_100_2107_3861_0_3550_2904_0_100_100_716_1073_0.sch
+.subckt ROWAS_0_0_100_100_2107_3861_0_3550_2904_0_100_100_716_1073_0 PS PR QS QR X Y Z WL VDD GND
+*.ipin PS
+*.ipin PR
+*.ipin QS
+*.ipin QR
+*.iopin X
+*.ipin Y
+*.ipin Z
+*.iopin VDD
+*.iopin GND
+*.opin WL
+M1 WL PR GND GND NMOS_VTG w=100n l=50n m=1
+M2 WL QR GND GND NMOS_VTG w=100n l=50n m=1
+M3 WL QS X VDD PMOS_VTG w=3861n l=50n m=1
+M4 X PS VDD VDD PMOS_VTG w=2107n l=50n m=1
+M5 g1 WL VDD VDD PMOS_VTG w=100n l=50n m=1
+M6 g1 WL GND GND NMOS_VTG w=100n l=50n m=1
+M7 G g1 VDD VDD PMOS_VTG w=1073n l=50n m=1
+M8 G g1 GND GND NMOS_VTG w=716n l=50n m=1
+M9 WL G Y GND NMOS_VTG w=3550n l=50n m=1
+M10 WL G Z GND NMOS_VTG w=2904n l=50n m=1
+.ends
+
+.subckt ROW_S1E2R2_overcell_locx P Q X Y Z WL VDD GND
+XC P P Q Q X Y Z WL VDD GND ROW_S1E2R2_CORE
+.ends

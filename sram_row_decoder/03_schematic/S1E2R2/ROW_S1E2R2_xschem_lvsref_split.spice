@@ -1,0 +1,71 @@
+** sch_path: ../../03_schematic/S1E2R2/ROW_S1E2R2.sch
+.subckt ROW_S1E2R2_CORE PS PR QS QR X Y Z WL VDD GND
+*.ipin PS
+*.ipin PR
+*.ipin QS
+*.ipin QR
+*.iopin X
+*.ipin Y
+*.ipin Z
+*.iopin VDD
+*.iopin GND
+*.opin WL
+X0 PS PR QS QR X Y Z WL VDD GND ROWAS_0_0_100_100_2107_3861_0_3550_2904_0_100_100_716_1073_0
+.ends
+
+* expanding   symbol:
+*+  ../../03_schematic/S1E2R2/ROWAS_0_0_100_100_2107_3861_0_3550_2904_0_100_100_716_1073_0.sym # of pins=10
+** sym_path: ../../03_schematic/S1E2R2/ROWAS_0_0_100_100_2107_3861_0_3550_2904_0_100_100_716_1073_0.sym
+** sch_path: ../../03_schematic/S1E2R2/ROWAS_0_0_100_100_2107_3861_0_3550_2904_0_100_100_716_1073_0.sch
+.subckt ROWAS_0_0_100_100_2107_3861_0_3550_2904_0_100_100_716_1073_0 PS PR QS QR X Y Z WL VDD GND
+*.ipin PS
+*.ipin PR
+*.ipin QS
+*.ipin QR
+*.iopin X
+*.ipin Y
+*.ipin Z
+*.iopin VDD
+*.iopin GND
+*.opin WL
+M1 WL PR GND GND NMOS_VTG w=100n l=50n m=1
+M2 WL QR GND GND NMOS_VTG w=100n l=50n m=1
+M3_0 WL QS X VDD PMOS_VTG w=483n l=50n m=1
+M3_1 WL QS X VDD PMOS_VTG w=483n l=50n m=1
+M3_2 WL QS X VDD PMOS_VTG w=483n l=50n m=1
+M3_3 WL QS X VDD PMOS_VTG w=483n l=50n m=1
+M3_4 WL QS X VDD PMOS_VTG w=483n l=50n m=1
+M3_5 WL QS X VDD PMOS_VTG w=482n l=50n m=1
+M3_6 WL QS X VDD PMOS_VTG w=482n l=50n m=1
+M3_7 WL QS X VDD PMOS_VTG w=482n l=50n m=1
+M4_0 X PS VDD VDD PMOS_VTG w=422n l=50n m=1
+M4_1 X PS VDD VDD PMOS_VTG w=422n l=50n m=1
+M4_2 X PS VDD VDD PMOS_VTG w=421n l=50n m=1
+M4_3 X PS VDD VDD PMOS_VTG w=421n l=50n m=1
+M4_4 X PS VDD VDD PMOS_VTG w=421n l=50n m=1
+M5 g1 WL VDD VDD PMOS_VTG w=100n l=50n m=1
+M6 g1 WL GND GND NMOS_VTG w=100n l=50n m=1
+M7_0 G g1 VDD VDD PMOS_VTG w=358n l=50n m=1
+M7_1 G g1 VDD VDD PMOS_VTG w=358n l=50n m=1
+M7_2 G g1 VDD VDD PMOS_VTG w=357n l=50n m=1
+M8_0 G g1 GND GND NMOS_VTG w=358n l=50n m=1
+M8_1 G g1 GND GND NMOS_VTG w=358n l=50n m=1
+M9_0 WL G Y GND NMOS_VTG w=444n l=50n m=1
+M9_1 WL G Y GND NMOS_VTG w=444n l=50n m=1
+M9_2 WL G Y GND NMOS_VTG w=444n l=50n m=1
+M9_3 WL G Y GND NMOS_VTG w=444n l=50n m=1
+M9_4 WL G Y GND NMOS_VTG w=444n l=50n m=1
+M9_5 WL G Y GND NMOS_VTG w=444n l=50n m=1
+M9_6 WL G Y GND NMOS_VTG w=443n l=50n m=1
+M9_7 WL G Y GND NMOS_VTG w=443n l=50n m=1
+M10_0 WL G Z GND NMOS_VTG w=484n l=50n m=1
+M10_1 WL G Z GND NMOS_VTG w=484n l=50n m=1
+M10_2 WL G Z GND NMOS_VTG w=484n l=50n m=1
+M10_3 WL G Z GND NMOS_VTG w=484n l=50n m=1
+M10_4 WL G Z GND NMOS_VTG w=484n l=50n m=1
+M10_5 WL G Z GND NMOS_VTG w=484n l=50n m=1
+.ends
+
+.subckt ROW_S1E2R2_overcell_locx P Q X Y Z WL VDD GND
+XC P P Q Q X Y Z WL VDD GND ROW_S1E2R2_CORE
+.ends

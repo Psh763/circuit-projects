@@ -1,0 +1,181 @@
+source(ENV["LVS_GDS"], ENV["LVS_TOP"])
+
+#
+#
+# Extraction for freePDK45
+#
+############################
+
+# Hierarchical mode
+deep
+# Print details
+#verbose
+#strict_lvs(true)
+# Output generation
+#report_lvs("lvs_report.lvsdb")
+report_lvs(ENV["LVS_DB"])
+
+
+#report_netlist("extracted.l2n")
+
+# true: use net names instead of numbers
+# false: use numbers for nets
+  # spice_with_net_names = true
+# true: put in comments with details
+# false: no comments
+
+#   spice_with_comments = false
+
+# Extracted netlist
+#target_netlist(File.join(File.dirname(RBA::CellView::active.filename), source.cell_name+"_extracted.cir"), write_spice(spice_with_net_names, spice_with_comments),  "Extracted by KLayout on : #{Time.now.strftime("%d/%m/%Y %H:%M")}")
+#target_netlist("FA_1.7_layout.cir", write_spice, "Extracted by Klayout")
+target_netlist(ENV["LVS_EXT"], write_spice, "Extracted by KLayout")
+# Specify the reference CIRCUIT NETLIST
+schematic(ENV["LVS_REF"])
+
+# layers definitions
+########################
+active     = input(1, 0)
+pwell      = input(2, 0)
+nwell      = input(3, 0)
+nplus      = input(4, 0)
+pplus      = input(5, 0)
+vtg        = input(6, 0)
+vth        = input(7, 0)
+thkox      = input(8, 0)
+poly       = input(9, 0)
+cont       = input(10, 0)
+metal1     = input(11, 0)
+active_lbl = labels(1, 1)    # names of the internal nodes of symmetric stacks
+metal1_lbl  = input(3, 1)
+metal1_pin = input(3,2)
+via1       = input(12, 0)
+metal2     = input(13, 0)
+metal2_lbl  = input(5, 1)
+metal2_pin  = input(5, 2)
+via2       = input(14, 0)
+metal3     = input(15, 0)
+metal3_lbl  = input(7, 1)
+metal3_pin  = input(7, 2)
+via3       = input(16, 0)
+metal4     = input(17, 0)
+via4       = input(18, 0)
+metal5     = input(19, 0)
+via5       = input(20, 0)
+metal6     = input(21, 0)
+via6       = input(22, 0)
+metal7     = input(23, 0)
+via7       = input(24, 0)
+metal8     = input(25, 0)
+via8       = input(26, 0)
+metal9     = input(27, 0)
+via9       = input(28, 0)
+metal10    = input(29, 0)
+
+# Bulk layer for terminal provisioning
+bulk        = polygon_layer
+
+# Computed layers
+active_in_nwell = active & nwell
+pactive    = active_in_nwell & pplus
+ntie       = active_in_nwell & nplus
+pgate      = pactive & poly
+psd        = pactive - pgate
+
+active_outside_nwell  = active - nwell
+nactive               = active_outside_nwell & nplus
+ngate                 = nactive & poly
+nsd                   = nactive - ngate
+ptie                  = active_outside_nwell & pplus
+#lv_pgate   = pgate - vtg & vth - thkox
+#gv_pgate   = pgate & vtg - vth - thkox
+#hv_pgate   = pgate - vtg - vth & thkox
+
+#active_in_pwell = active & pwell
+#nactive    = active_in_pwell & nplus
+#ptie       = active_in_pwell & pplus
+#ngate      = nactive & poly
+#nsd        = nactive - ngate
+#lv_ngate   = ngate - vtg & vth - thkox
+#gv_ngate   = ngate & vtg - vth - thkox
+#hv_ngate   = ngate - vtg - vth & thkox
+
+# PMOS transistor device extraction
+extract_devices(mos4("PMOS_VTG"), { "SD" => psd, "G" => pgate, "tS" => psd, "tD" => psd, "tG" => poly, "W" => nwell })
+#extract_devices(mos4("PMOS_GVT"), { "SD" => psd, "G" => gv_pgate, "tS" => psd, "tD" => psd, "tG" => poly, "W" => nwell })
+#extract_devices(mos4("PMOS_HVT"), { "SD" => psd, "G" => hv_pgate, "tS" => psd, "tD" => psd, "tG" => poly, "W" => nwell })
+
+# NMOS transistor device extraction
+extract_devices(mos4("NMOS_VTG"), { "SD" => nsd, "G" => ngate, "tS" => nsd, "tD" => nsd, "tG" => poly, "W" => bulk})
+#extract_devices(mos4("NMOS_GVT"), { "SD" => nsd, "G" => gv_ngate, "tS" => nsd, "tD" => nsd, "tG" => poly, "W" => pwell })
+#extract_devices(mos4("NMOS_HVT"), { "SD" => nsd, "G" => hv_ngate, "tS" => nsd, "tD" => nsd, "tG" => poly, "W" => pwell })
+
+
+# Define connectivity for netlist extraction
+
+# Inter-layer
+connect(nwell,  ntie)
+#connect(pwell,  ptie)
+connect(ntie,   cont)
+connect(ptie,   cont)
+connect(psd,    cont)
+connect(nsd,    cont)
+connect(nsd,    active_lbl)
+connect(psd,    active_lbl)
+connect(poly,   cont)
+connect(cont,   metal1)
+connect(metal1, metal1_lbl)
+connect(metal1, metal1_pin)
+connect(metal1, via1)
+connect(via1,   metal2)
+connect(metal2, metal2_lbl)
+connect(metal2, metal2_pin)
+connect(metal2, via2)
+connect(via2,   metal3)
+connect(metal3, metal3_lbl)
+connect(metal3, metal3_pin)
+connect(metal3, via3)
+connect(via3,   metal4)
+connect(metal4, via4)
+connect(via4,   metal5)
+connect(metal5, via5)
+connect(via5,   metal6)
+connect(metal6, via6)
+connect(via6,   metal7)
+connect(metal7, via7)
+connect(via7,   metal8)
+connect(metal8, via8)
+connect(via8,   metal9)
+connect(metal9, via9)
+connect(via9,   metal10)
+
+# Global
+connect_global(bulk,"GND")
+connect_global(ptie, "GND")
+
+#connect_global(ptie, "gnd")
+#connect_global(bulk, "gnd")
+#connect_global(bulk, "gnd")
+#connect_implicit("VDD")
+
+# Actually performs the extraction
+#netlist # ... not really required
+
+# Flatten cells which are present in one netlist only
+align
+# SIMPLIFICATION of the netlist
+#netlist.make_top_level_pins
+#netlist.combine_devices
+#netlist.purge
+#netlist.purge_nets
+netlist.simplify
+schematic.simplify
+same_nets!("*","*")
+compare
+
+success = compare
+success && flag_missing_ports
+
+
+
+puts("LVS_COMPARE_RESULT: #{success}")
